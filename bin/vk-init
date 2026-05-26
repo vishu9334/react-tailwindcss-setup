@@ -6,17 +6,15 @@ import fs from "fs";
 import readline from "readline";
 import ora from "ora";
 
-// ---------------- FRAMEWORKS DATA ----------------
+// ---------------- VITE TEMPLATE DATA ----------------
 
 const FRAMEWORKS = [
   {
-    name: "React",
-    color: chalk.cyan,
+    name: "Vanilla",
+    color: chalk.yellow,
     variants: [
-      { name: "JavaScript", template: "react" },
-      { name: "TypeScript", template: "react-ts" },
-      { name: "JavaScript + SWC", template: "react-swc" },
-      { name: "TypeScript + SWC", template: "react-swc-ts" },
+      { name: "JavaScript", template: "vanilla" },
+      { name: "TypeScript", template: "vanilla-ts" },
     ],
   },
   {
@@ -28,11 +26,13 @@ const FRAMEWORKS = [
     ],
   },
   {
-    name: "Svelte",
-    color: chalk.red,
+    name: "React",
+    color: chalk.cyan,
     variants: [
-      { name: "JavaScript", template: "svelte" },
-      { name: "TypeScript", template: "svelte-ts" },
+      { name: "JavaScript", template: "react" },
+      { name: "JavaScript + React Compiler", template: "react-compiler" },
+      { name: "TypeScript", template: "react-ts" },
+      { name: "TypeScript + React Compiler", template: "react-compiler-ts" },
     ],
   },
   {
@@ -44,6 +44,22 @@ const FRAMEWORKS = [
     ],
   },
   {
+    name: "Lit",
+    color: chalk.hex("#324FFF"),
+    variants: [
+      { name: "JavaScript", template: "lit" },
+      { name: "TypeScript", template: "lit-ts" },
+    ],
+  },
+  {
+    name: "Svelte",
+    color: chalk.red,
+    variants: [
+      { name: "JavaScript", template: "svelte" },
+      { name: "TypeScript", template: "svelte-ts" },
+    ],
+  },
+  {
     name: "Solid",
     color: chalk.blue,
     variants: [
@@ -52,32 +68,25 @@ const FRAMEWORKS = [
     ],
   },
   {
-    name: "Vanilla",
-    color: chalk.yellow,
+    name: "Qwik",
+    color: chalk.hex("#18B6F6"),
     variants: [
-      { name: "JavaScript", template: "vanilla" },
-      { name: "TypeScript", template: "vanilla-ts" },
-    ],
-  },
-  {
-    name: "Lit",
-    color: chalk.hex("#324FFF"),
-    variants: [
-      { name: "JavaScript", template: "lit" },
-      { name: "TypeScript", template: "lit-ts" },
+      { name: "JavaScript", template: "qwik" },
+      { name: "TypeScript", template: "qwik-ts" },
     ],
   },
 ];
 
-// CSS file path per framework base name
+// CSS file path per Vite template group
 const CSS_FILE_MAP = {
-  react: "src/index.css",
-  vue: "src/style.css",
-  svelte: "src/app.css",
-  preact: "src/index.css",
-  solid: "src/index.css",
   vanilla: "style.css",
+  vue: "src/style.css",
+  react: "src/index.css",
+  preact: "src/index.css",
   lit: "src/index.css",
+  svelte: "src/app.css",
+  solid: "src/index.css",
+  qwik: "src/index.css",
 };
 
 // ---------------- ARGS / DEFAULTS ----------------
@@ -262,8 +271,8 @@ async function main() {
       projectName = answer || ".";
     }
 
-    // 2. Framework selection (arrow keys)
-    const framework = await select("Select a framework:", FRAMEWORKS);
+    // 2. Framework/library selection (arrow keys)
+    const framework = await select("Select a framework/library:", FRAMEWORKS);
 
     // 3. Variant selection (arrow keys)
     const variant = await select("Select a variant:", framework.variants);
@@ -337,7 +346,7 @@ async function main() {
     ]);
     tailwindSpinner.succeed("Tailwind Installed Successfully!");
 
-    // Get the framework base name (e.g. "react" from "react-swc-ts")
+    // Get the framework base name selected by the user
     const frameworkBase = framework.name.toLowerCase();
 
     configureVite();

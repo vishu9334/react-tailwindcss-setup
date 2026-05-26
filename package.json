@@ -3,7 +3,7 @@
   "name": "create-react-crt",
   "version": "1.0.8",
   "type": "module",
-  "description": "CLI tool to scaffold Vite + React + Tailwind projects. Run with: npx create-react-crt (my-app is you app name put here)",
+  "description": "CLI tool to scaffold Vite + Tailwind projects using official create-vite templates.",
   "bin": {
     "create-react-crt": "./bin/vk-init"
   },
@@ -13,12 +13,19 @@
   "keywords": [
     "create-react-crt",
     "cli",
-    "react",
-    "tailwind",
     "vite",
-    "react-cli",
+    "create-vite",
+    "vite-template",
+    "tailwind",
     "tailwind-cli",
     "tailwindcss",
+    "vue",
+    "react",
+    "preact",
+    "lit",
+    "svelte",
+    "solid",
+    "qwik",
     "react-tailwind",
     "react-tailwindcss",
     "boilerplate",
@@ -32,6 +39,10 @@
     "url": "https://www.linkedin.com/in/vishal-kumar-46b05b258"
   },
   "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "npm": ">=9"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/CLI-react-with-tailwind-setup/react-tailwindcss-setup.git"

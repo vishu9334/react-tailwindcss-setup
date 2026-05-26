@@ -1,6 +1,5 @@
-# create-crt
+# create-react-crt
 
-![create-crt](https://raw.githubusercontent.com/CLI-react-with-tailwind-setup/react-tailwindcss-setup/main/image/img.png)
 ## CLI Preview
 
 ![Preview 1](https://raw.githubusercontent.com/CLI-react-with-tailwind-setup/react-tailwindcss-setup/main/image/sample1.png)
@@ -15,22 +14,22 @@
 
 ![Preview 6](https://raw.githubusercontent.com/CLI-react-with-tailwind-setup/react-tailwindcss-setup/main/image/sample6.png)
 
-> **One command to scaffold a production-ready React + Tailwind CSS project — no manual config needed.**
+> **One command to scaffold a Vite project with Tailwind CSS using Vite's official framework/library templates.**
 
 ---
 
 ## 🤔 Why this tool?
 
-Every time you start a new frontend project the drill is the same:
+Every time you start a new frontend project the drill is usually the same:
 
-1. Run `create-vite` to scaffold React.
+1. Run `create-vite` to scaffold a framework/library template.
 2. Install Tailwind CSS and `@tailwindcss/vite`.
 3. Open `vite.config.js` and add the Tailwind plugin.
-4. Edit `src/index.css` to import Tailwind.
+4. Edit the template's main CSS file to import Tailwind.
 
 It's tedious, repetitive, and easy to mess up.
 
-**`create-react-crt` does all of this in a single command.** It creates the Vite + React app, installs Tailwind CSS, wires up the config files, and even starts the dev server — so you go from zero to coding in seconds.
+**`create-react-crt` does all of this in a single command.** It creates a Vite app, installs Tailwind CSS, wires up the config files, and even starts the dev server — so you go from zero to coding in seconds.
 
 ---
 
@@ -38,11 +37,11 @@ It's tedious, repetitive, and easy to mess up.
 
 | Step | What happens |
 |------|-------------|
-| 1 | Scaffolds a **Vite + React** project using `create-vite` |
+| 1 | Scaffolds a **Vite** project using an official `create-vite` template |
 | 2 | Installs all **npm dependencies** |
 | 3 | Installs **Tailwind CSS** and **@tailwindcss/vite** (version of your choice) |
-| 4 | Configures **`vite.config.js`** with Tailwind & React plugins |
-| 5 | Sets up **`src/index.css`** with `@import "tailwindcss"` |
+| 4 | Configures **`vite.config.js`** or **`vite.config.ts`** with the Tailwind plugin |
+| 5 | Sets up the template's main CSS file with `@import "tailwindcss"` |
 | 6 | Starts the **dev server** automatically |
 
 ---
@@ -55,7 +54,7 @@ It's tedious, repetitive, and easy to mess up.
 npm install -g create-react-crt
 ```
 
-Once installed globally, you can use the `create-crt` command from anywhere.
+Once installed globally, you can use the `create-react-crt` command from anywhere.
 
 ### Run without installing (via npx)
 
@@ -75,7 +74,7 @@ create-react-crt my-app
 
 This will:
 - Create a folder called `my-app`
-- Set up React + Vite inside it
+- Ask for a Vite framework/library and variant
 - Install Tailwind CSS (latest v4 by default)
 - Configure everything
 - Start the dev server
@@ -107,6 +106,8 @@ If you don't pass `--tailwind-version`, the CLI will prompt you to enter one. Pr
 ```
 $ create-react-crt my-portfolio
 
+? Select a framework/library: React
+? Select a variant: TypeScript
 Tailwind version? (press Enter for latest v4): 
 
 ⚡ Creating Vite React App...        ✔ Vite React App Created Successfully!
@@ -114,7 +115,7 @@ Tailwind version? (press Enter for latest v4):
 🎨 Installing Tailwind (tailwindcss@4, @tailwindcss/vite@4)...
                                      ✔ Tailwind Installed Successfully!
 
-🚀 Project Ready With Tailwind!
+🚀 React + Tailwind Project Ready!
 
 Starting development server...
 
@@ -128,6 +129,8 @@ That's it — open `http://localhost:5173/` and start building.
 ---
 
 ## 📁 Generated Project Structure
+
+The exact files depend on the Vite template you choose. For a React template, it looks like this:
 
 ```
 my-app/
@@ -171,15 +174,30 @@ export default defineConfig({
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `<project-name>` | Name of the project folder to create | `my-app` |
+| `<project-name>` | Name of the project folder to create | Prompted |
 | `.` | Scaffold in the current directory | — |
 | `--tailwind-version <version>` | Tailwind CSS version to install | `4` (latest) |
+
+## 🧩 Official Vite Templates
+
+This CLI follows the templates provided by `create-vite@latest`:
+
+| Framework/library | Templates |
+|-------------------|-----------|
+| Vanilla | `vanilla`, `vanilla-ts` |
+| Vue | `vue`, `vue-ts` |
+| React | `react`, `react-compiler`, `react-ts`, `react-compiler-ts` |
+| Preact | `preact`, `preact-ts` |
+| Lit | `lit`, `lit-ts` |
+| Svelte | `svelte`, `svelte-ts` |
+| Solid | `solid`, `solid-ts` |
+| Qwik | `qwik`, `qwik-ts` |
 
 ---
 
 ## 📋 Requirements
 
-- **Node.js** v18 or higher
+- **Node.js** v20.19+ or v22.12+
 - **npm** v9 or higher
 
 ---
@@ -191,10 +209,10 @@ Vishal Kr
 - GitHub: https://github.com/vishu9334  
 - LinkedIn: https://www.linkedin.com/in/vishal-kumar-46b05b258/
 
-Built to solve a real problem — no more repetitive setup every time you start a React project.
+Built to solve a real problem — no more repetitive setup every time you start a Vite project.
 
 ---
 
 ## 📄 License
 
-ISC
+MIT
